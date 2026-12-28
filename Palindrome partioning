@@ -1,0 +1,16 @@
+class Solution:
+    def partition(self,s):
+        res=[]
+        path=[]
+        def dfs(i):
+            if i==len(s):
+                res.append(path[:])
+                return
+            for j in range(i,len(s)):
+                t=s[i:j+1]
+                if t==t[::-1]:
+                    path.append(t)
+                    dfs(j+1)
+                    path.pop()
+        dfs(0)
+        return res
